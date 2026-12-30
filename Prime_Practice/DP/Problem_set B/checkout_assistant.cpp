@@ -75,7 +75,29 @@ int knighty[8] = { -2, -1, 1, 2, 2, 1, -1, -2};
 
 
 void solve() {
-    
+    ll n ;
+    cin>> n ;
+
+    vector<ll> t(n) , c(n) ;
+    for(ll i = 0 ; i < n ; i++){
+        cin>> t[i] >> c[i] ;
+    }
+
+    vector<vector<ll>> dp(n + 1, vector<ll>(4001, 1e18)) ;
+    for(ll i = 2000LL ; i <= 4000 ; i++){
+        dp[n][i] = 0 ;
+    }
+
+    for(ll i = n - 1 ; i >= 0 ; i--){
+        for(ll rem = 0 ; rem <= 4000 ; rem++){
+            dp[i][rem] = (rem > 0) ? dp[i + 1][rem - 1] : 1e18 ;
+            ll val = dp[i + 1][min(4000LL , rem + t[i])] + c[i] ;
+
+            dp[i][rem] = min(dp[i][rem] , val) ;
+        }
+    }
+
+    cout<< dp[0][2000] <<endl ;
 
 
 
